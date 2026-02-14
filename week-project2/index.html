@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="id">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>Study Bareng — Room & Pomodoro</title>
+	<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 h-screen">
+	<div class="max-w-5xl mx-auto p-6">
+		<header class="flex items-center justify-between">
+			<h1 class="text-2xl font-semibold">Study Bareng — Room</h1>
+			<div class="space-x-2">
+				<input id="username" class="px-3 py-1 rounded border" placeholder="Nama kamu" />
+				<button id="joinBtn" class="bg-blue-600 text-white px-3 py-1 rounded">Masuk</button>
+			</div>
+		</header>
+
+		<main class="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
+			<section class="col-span-2 bg-white rounded shadow p-4">
+				<div class="flex items-center justify-between">
+					<h2 class="font-semibold text-lg">Rooms</h2>
+					<div class="flex items-center gap-2">
+						<input id="roomName" class="px-2 py-1 border rounded" placeholder="Nama room" />
+						<button id="createRoom" class="bg-green-600 text-white px-3 py-1 rounded">Buat Room</button>
+					</div>
+				</div>
+
+				<div id="roomsList" class="mt-4 space-y-3"></div>
+
+				<div id="roomView" class="mt-6 hidden">
+					<div class="flex items-center justify-between">
+						<h3 id="roomTitle" class="font-semibold"></h3>
+						<button id="leaveRoom" class="text-sm text-red-600">Keluar</button>
+					</div>
+
+					<div class="mt-3 grid grid-cols-1 md:grid-cols-2 gap-4">
+						<div class="bg-slate-50 p-3 rounded">
+							<h4 class="font-medium">Peserta</h4>
+							<ul id="participants" class="mt-2 list-disc pl-5 text-sm text-slate-700"></ul>
+						</div>
+						<div class="bg-slate-50 p-3 rounded">
+							<h4 class="font-medium">Status "Lagi belajar apa sekarang"</h4>
+							<div class="mt-2 flex gap-2">
+								<input id="statusText" class="flex-1 px-2 py-1 border rounded" placeholder="Contoh: Matematika - Kalkulus" />
+								<button id="setStatus" class="bg-indigo-600 text-white px-3 py-1 rounded">Update</button>
+							</div>
+							<p id="currentStatus" class="mt-3 text-sm text-slate-600">Belum ada status.</p>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<aside class="bg-white rounded shadow p-4">
+				<h3 class="font-semibold">Pomodoro Timer</h3>
+				<div class="mt-3 text-center">
+					<div id="timerDisplay" class="text-4xl font-mono">25:00</div>
+					<div class="mt-3 flex gap-2 justify-center">
+						<button id="startTimer" class="bg-blue-600 text-white px-3 py-1 rounded">Mulai</button>
+						<button id="pauseTimer" class="bg-yellow-400 text-white px-3 py-1 rounded">Jeda</button>
+						<button id="resetTimer" class="bg-red-500 text-white px-3 py-1 rounded">Reset</button>
+					</div>
+					<div class="mt-3 text-sm text-slate-600">Mode: <span id="timerMode">Work</span></div>
+				</div>
+
+				<div class="mt-6">
+					<h4 class="font-semibold">Progress Tracker</h4>
+					<div class="mt-2 text-sm">
+						<div>Total menit belajar hari ini: <span id="todayMinutes">0</span> menit</div>
+						<div class="mt-2">Tugas selesai: <span id="tasksDone">0</span></div>
+						<div class="mt-2 flex gap-2">
+							<input id="taskInput" class="px-2 py-1 border rounded flex-1" placeholder="Tambahkan tugas yang selesai" />
+							<button id="addTask" class="bg-green-600 text-white px-3 py-1 rounded">Tambah</button>
+						</div>
+					</div>
+				</div>
+
+				<div class="mt-6">
+					<h4 class="font-semibold">Leaderboard Rajin Belajar</h4>
+					<ol id="leaderboard" class="mt-2 list-decimal pl-5 text-sm text-slate-700"></ol>
+				</div>
+			</aside>
+		</main>
+	</div>
+
+	<footer class="mt-8">
+		<div class="max-w-5xl mx-auto p-6 text-center text-sm text-slate-600">
+			<div>© 2026 Jidan Asyura Hartana — Semua hak dilindungi</div>
+		</div>
+	</footer>
+
+	<script src="app.js"></script>
+</body>
+</html>

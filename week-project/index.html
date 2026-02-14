@@ -9,20 +9,20 @@
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    // Tailwind config: primary color (green) and smooth animations
+    // Tailwind config: primary color set to black + smooth animations
     tailwind.config = {
       theme: {
         extend: {
           colors: {
             primary: {
-              50: '#f3f9f7',
-              100: '#e6f3ec',
-              500: '#059669',
-              600: '#047857'
+              50: '#fafafa',
+              100: '#f5f5f5',
+              500: '#000000',
+              600: '#0b0b0b'
             }
           },
           boxShadow: {
-            soft: '0 6px 18px rgba(6,95,70,0.08)'
+            soft: '0 6px 18px rgba(0,0,0,0.08)'
           }
         }
       }
@@ -48,6 +48,14 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16">
         <div class="flex items-center gap-3">
+          <button id="nav-toggle" aria-controls="mobileMenu" aria-expanded="false" aria-label="Toggle navigation" class="md:hidden p-2 rounded-md text-black hover:bg-slate-100 mr-2">
+            <!-- Inline hamburger SVG -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="3" y="6" width="18" height="2" rx="1" fill="currentColor"></rect>
+              <rect x="3" y="11" width="18" height="2" rx="1" fill="currentColor"></rect>
+              <rect x="3" y="16" width="18" height="2" rx="1" fill="currentColor"></rect>
+            </svg>
+          </button>
           <button id="logo" class="text-primary-600 font-semibold text-lg">Portal RT</button>
           <span class="text-slate-500 text-sm">RT 05</span>
         </div>
@@ -63,23 +71,35 @@
           <a href="#pengumuman" class="hidden sm:inline-flex items-center px-4 py-2 bg-primary-500 text-white rounded-md shadow-sm hover:bg-primary-600 transition">
             <i class="fa-solid fa-bullhorn mr-2"></i> Lihat Pengumuman
           </a>
-          <button id="nav-toggle" aria-controls="mobileMenu" aria-expanded="false" aria-label="Toggle navigation" class="md:hidden p-2 rounded-md text-slate-600 hover:bg-slate-100">
-            <i class="fa-solid fa-bars fa-lg"></i>
-          </button>
         </div>
       </div>
     </div>
 
-    <!-- Mobile menu -->
-    <div id="mobileMenu" role="navigation" aria-label="Mobile menu" class="md:hidden border-t bg-white hidden">
-      <div class="px-4 py-3 space-y-2">
-        <a href="#home" class="block">Beranda</a>
-        <a href="#pengumuman" class="block">Pengumuman</a>
-        <a href="#jadwal" class="block">Jadwal</a>
-        <a href="#laporan" class="block">Laporan</a>
-        <a href="#kontak" class="block">Kontak</a>
+    <!-- Mobile off-canvas menu + overlay -->
+    <div id="mobileMenuOverlay" class="fixed inset-0 bg-black/40 opacity-0 pointer-events-none transition-opacity md:hidden" aria-hidden="true"></div>
+    <nav id="mobileMenu" aria-label="Mobile menu" class="fixed inset-y-0 left-0 w-64 transform -translate-x-full transition-transform z-50 bg-white shadow-lg md:hidden">
+      <div class="px-4 py-6">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <button class="text-primary-600 font-semibold">Portal RT</button>
+            <span class="text-slate-500 text-sm">RT 05</span>
+          </div>
+          <button id="mobileClose" class="p-2 rounded-md text-black hover:bg-slate-100" aria-label="Close menu">
+            <!-- Inline close SVG -->
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M6 6L18 18M6 18L18 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+        <div class="mt-6 space-y-3">
+          <a href="#home" class="block text-slate-700 hover:text-primary-600">Beranda</a>
+          <a href="#pengumuman" class="block text-slate-700 hover:text-primary-600">Pengumuman</a>
+          <a href="#jadwal" class="block text-slate-700 hover:text-primary-600">Jadwal</a>
+          <a href="#laporan" class="block text-slate-700 hover:text-primary-600">Laporan</a>
+          <a href="#kontak" class="block text-slate-700 hover:text-primary-600">Kontak</a>
+        </div>
       </div>
-    </div>
+    </nav>
   </header>
 
   <!-- HERO -->
@@ -98,7 +118,7 @@
         </div>
         <div class="order-first lg:order-last">
           <div class="bg-gradient-to-tr from-primary-50 to-white p-6 rounded-lg">
-            <img src="https://images.unsplash.com/photo-1589571894960-20bbe2828d7a?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Community" class="rounded-lg shadow-md w-full object-cover h-48 sm:h-64" />
+            <img src="./warga.jpg" alt="Community" class="rounded-lg shadow-md w-full object-cover h-48 sm:h-64" />
           </div>
         </div>
       </div>
@@ -231,7 +251,7 @@
           </div>
         </div>
 
-        <div class="mt-6 border-t pt-4 text-slate-500">© 2026 Portal Digital RT 05 — Semua hak dilindungi</div>
+        <div class="mt-6 border-t pt-4 text-slate-500">© Jidan Asyura Hartana — Semua hak dilindungi</div>
       </div>
     </footer>
   </main>
@@ -279,19 +299,33 @@
     // Mobile nav toggle (with aria)
     const navToggle = document.getElementById('nav-toggle');
     const mobileMenu = document.getElementById('mobileMenu');
+    const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+    const mobileClose = document.getElementById('mobileClose');
     if(navToggle && mobileMenu){
       navToggle.addEventListener('click', () => {
-        const opened = !mobileMenu.classList.contains('hidden');
-        mobileMenu.classList.toggle('hidden');
-        navToggle.setAttribute('aria-expanded', String(!opened));
+        const isClosed = mobileMenu.classList.contains('-translate-x-full');
+        // toggle panel
+        mobileMenu.classList.toggle('-translate-x-full');
+        mobileMenu.classList.toggle('translate-x-0');
+        // overlay
+        if(mobileMenuOverlay){
+          mobileMenuOverlay.classList.toggle('opacity-0');
+          mobileMenuOverlay.classList.toggle('opacity-100');
+          mobileMenuOverlay.classList.toggle('pointer-events-none');
+        }
+        navToggle.setAttribute('aria-expanded', String(isClosed));
       });
     }
 
     // Smooth scroll for any anchor links (already set via CSS, but ensure mobile menu closes)
     document.querySelectorAll('a[href^="#"]').forEach(a => {
       a.addEventListener('click', (e) => {
-        // Close mobile menu if open
-        if (mobileMenu && !mobileMenu.classList.contains('hidden')) mobileMenu.classList.add('hidden');
+        // Close off-canvas menu if open
+        if (mobileMenu && !mobileMenu.classList.contains('-translate-x-full')){
+          mobileMenu.classList.add('-translate-x-full');
+          mobileMenu.classList.remove('translate-x-0');
+          if(mobileMenuOverlay){ mobileMenuOverlay.classList.add('opacity-0'); mobileMenuOverlay.classList.add('pointer-events-none'); mobileMenuOverlay.classList.remove('opacity-100'); }
+        }
       })
     });
 
@@ -335,6 +369,10 @@
         openModal(btn.dataset.title, btn.dataset.date, btn.dataset.body);
       });
     });
+
+    // mobile close button & overlay click closes
+    if(mobileClose){ mobileClose.addEventListener('click', () => { if(mobileMenu){ mobileMenu.classList.add('-translate-x-full'); mobileMenu.classList.remove('translate-x-0'); } if(mobileMenuOverlay){ mobileMenuOverlay.classList.add('opacity-0'); mobileMenuOverlay.classList.add('pointer-events-none'); mobileMenuOverlay.classList.remove('opacity-100'); } navToggle && navToggle.setAttribute('aria-expanded','false'); }); }
+    if(mobileMenuOverlay) mobileMenuOverlay.addEventListener('click', () => { if(mobileMenu){ mobileMenu.classList.add('-translate-x-full'); mobileMenu.classList.remove('translate-x-0'); } mobileMenuOverlay.classList.add('opacity-0'); mobileMenuOverlay.classList.add('pointer-events-none'); mobileMenuOverlay.classList.remove('opacity-100'); navToggle && navToggle.setAttribute('aria-expanded','false'); });
 
     if(modalClose) modalClose.addEventListener('click', closeModal);
     if(modalCloseBtn) modalCloseBtn.addEventListener('click', closeModal);
