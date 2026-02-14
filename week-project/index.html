@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portal Digital RT 05</title>
+  <meta name="description" content="Portal Digital RT 05 - Informasi dan kegiatan warga" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Tailwind config: primary color (green) and smooth animations
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              50: '#f3f9f7',
+              100: '#e6f3ec',
+              500: '#059669',
+              600: '#047857'
+            }
+          },
+          boxShadow: {
+            soft: '0 6px 18px rgba(6,95,70,0.08)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-pY1Y6kVvQ+5r0Yf2G3sQO2u0mZ1J1u6cKJk8b1d2sYfZtZpQ9V1R5cZ8aYy0rF1g2k3l4m5n6o7p8q9r0s==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+    html { scroll-behavior: smooth; }
+    .card-hover { transition: transform .28s cubic-bezier(.2,.9,.2,1), box-shadow .28s; }
+    .card-hover:hover { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(6,95,70,0.12); }
+    .micro-fade { transition: opacity .22s, transform .22s; }
+    .modal-content { transition: transform .22s ease, opacity .22s ease; }
+    .modal-content.show { transform: scale(1); opacity: 1; }
+  </style>
+</head>
+<body class="antialiased text-slate-800 bg-slate-50">
+
+  <!-- NAVBAR -->
+  <header class="bg-white shadow-sm sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center gap-3">
+          <button id="logo" class="text-primary-600 font-semibold text-lg">Portal RT</button>
+          <span class="text-slate-500 text-sm">RT 05</span>
+        </div>
+        <nav class="hidden md:flex items-center gap-6">
+          <a href="#home" class="text-slate-700 hover:text-primary-600 transition">Beranda</a>
+          <a href="#pengumuman" class="text-slate-700 hover:text-primary-600 transition">Pengumuman</a>
+          <a href="#jadwal" class="text-slate-700 hover:text-primary-600 transition">Jadwal</a>
+          <a href="#laporan" class="text-slate-700 hover:text-primary-600 transition">Laporan</a>
+          <a href="#kontak" class="text-slate-700 hover:text-primary-600 transition">Kontak</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <a href="#pengumuman" class="hidden sm:inline-flex items-center px-4 py-2 bg-primary-500 text-white rounded-md shadow-sm hover:bg-primary-600 transition">
+            <i class="fa-solid fa-bullhorn mr-2"></i> Lihat Pengumuman
+          </a>
+          <button id="nav-toggle" aria-controls="mobileMenu" aria-expanded="false" aria-label="Toggle navigation" class="md:hidden p-2 rounded-md text-slate-600 hover:bg-slate-100">
+            <i class="fa-solid fa-bars fa-lg"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobileMenu" role="navigation" aria-label="Mobile menu" class="md:hidden border-t bg-white hidden">
+      <div class="px-4 py-3 space-y-2">
+        <a href="#home" class="block">Beranda</a>
+        <a href="#pengumuman" class="block">Pengumuman</a>
+        <a href="#jadwal" class="block">Jadwal</a>
+        <a href="#laporan" class="block">Laporan</a>
+        <a href="#kontak" class="block">Kontak</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main id="home" class="max-w-6xl mx-auto p-6 sm:p-8">
+    <section class="bg-white rounded-2xl p-6 sm:p-10 mt-6 shadow-soft">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
+        <div>
+          <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Portal Digital RT 05</h1>
+          <p class="mt-3 text-slate-600 text-lg">Informasi dan kegiatan warga dalam satu tempat</p>
+          <div class="mt-6 flex gap-3">
+            <a href="#pengumuman" class="inline-flex items-center px-5 py-3 bg-primary-500 text-white rounded-lg shadow hover:bg-primary-600 transition">
+              Lihat Pengumuman
+            </a>
+            <a href="#jadwal" class="inline-flex items-center px-5 py-3 border border-slate-200 rounded-lg text-slate-700 hover:shadow micro-fade">Jadwal Kegiatan</a>
+          </div>
+        </div>
+        <div class="order-first lg:order-last">
+          <div class="bg-gradient-to-tr from-primary-50 to-white p-6 rounded-lg">
+            <img src="https://images.unsplash.com/photo-1589571894960-20bbe2828d7a?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Community" class="rounded-lg shadow-md w-full object-cover h-48 sm:h-64" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PENGUMUMAN -->
+    <section id="pengumuman" class="mt-10">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-2xl font-bold">Pengumuman</h2>
+        <a href="#pengumuman" class="text-primary-600 hover:underline">Lihat semua</a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Card 1 -->
+        <article class="bg-white rounded-xl p-5 card-hover">
+          <h3 class="font-semibold text-lg">Info Kerja Bakti</h3>
+          <p class="text-xs text-slate-400 mt-1">12 Feb 2026</p>
+          <p class="mt-3 text-slate-600">Kita akan mengadakan kerja bakti membersihkan lingkungan RT pada Minggu pagi.</p>
+          <div class="mt-4 flex items-center justify-between">
+            <button class="open-modal text-primary-600 hover:underline" data-title="Info Kerja Bakti" data-date="12 Feb 2026" data-body="Kerja bakti akan dimulai pukul 07.00 di titik kumpul Balai RW. Mohon membawa peralatan sederhana seperti sapu dan karung." >Baca Selengkapnya</button>
+            <span class="text-sm text-slate-500">• 2 menit</span>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="bg-white rounded-xl p-5 card-hover">
+          <h3 class="font-semibold text-lg">Rapat RT Bulanan</h3>
+          <p class="text-xs text-slate-400 mt-1">15 Feb 2026</p>
+          <p class="mt-3 text-slate-600">Rapat rutin untuk membahas anggaran dan kegiatan bulan ini.</p>
+          <div class="mt-4 flex items-center justify-between">
+            <button class="open-modal text-primary-600 hover:underline" data-title="Rapat RT Bulanan" data-date="15 Feb 2026" data-body="Rapat diadakan pukul 19.00 di Balai RT. Agenda: laporan keuangan, rencana kerja bakti, dan ronda malam." >Baca Selengkapnya</button>
+            <span class="text-sm text-slate-500">• 5 menit</span>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="bg-white rounded-xl p-5 card-hover">
+          <h3 class="font-semibold text-lg">Ronda Malam Terjadwal</h3>
+          <p class="text-xs text-slate-400 mt-1">18 Feb 2026</p>
+          <p class="mt-3 text-slate-600">Penjadwalan ronda malam oleh RT bersama pos keamanan lingkungan.</p>
+          <div class="mt-4 flex items-center justify-between">
+            <button class="open-modal text-primary-600 hover:underline" data-title="Ronda Malam Terjadwal" data-date="18 Feb 2026" data-body="Pembagian jadwal ronda telah disusun. Mohon cek jadwal dan hadir sesuai giliran." >Baca Selengkapnya</button>
+            <span class="text-sm text-slate-500">• 1 menit</span>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="bg-white rounded-xl p-5 card-hover">
+          <h3 class="font-semibold text-lg">Lomba Kebersihan RT</h3>
+          <p class="text-xs text-slate-400 mt-1">25 Feb 2026</p>
+          <p class="mt-3 text-slate-600">Mari turut serta pada lomba kebersihan antar RT untuk meningkatkan lingkungan sehat.</p>
+          <div class="mt-4 flex items-center justify-between">
+            <button class="open-modal text-primary-600 hover:underline" data-title="Lomba Kebersihan RT" data-date="25 Feb 2026" data-body="Pendaftaran dibuka untuk semua warga. Hadiah menarik untuk RT terbaik." >Baca Selengkapnya</button>
+            <span class="text-sm text-slate-500">• 3 menit</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- JADWAL -->
+    <section id="jadwal" class="mt-12">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-2xl font-bold">Jadwal Kegiatan</h2>
+        <span class="text-sm text-slate-500">Update terakhir: 10 Feb 2026</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white p-5 rounded-xl shadow-soft">
+          <h3 class="font-semibold">Kerja Bakti</h3>
+          <p class="text-sm text-slate-500 mt-1">Setiap Minggu, 07:00</p>
+          <p class="mt-3 text-slate-600">Bersihkan lingkungan, pangkas tanaman liar, dan rapikan selokan.</p>
+        </div>
+        <div class="bg-white p-5 rounded-xl shadow-soft">
+          <h3 class="font-semibold">Rapat Warga</h3>
+          <p class="text-sm text-slate-500 mt-1">Setiap 2 Minggu, 19:00</p>
+          <p class="mt-3 text-slate-600">Membahas agenda RT, keamanan, dan usulan warga.</p>
+        </div>
+        <div class="bg-white p-5 rounded-xl shadow-soft">
+          <h3 class="font-semibold">Ronda Malam</h3>
+          <p class="text-sm text-slate-500 mt-1">Jadwal bergilir setiap malam</p>
+          <p class="mt-3 text-slate-600">Koordinasi dengan pos keamanan untuk bergantian menjaga lingkungan.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATISTIK -->
+    <section id="statistik" class="mt-12">
+      <div class="bg-white rounded-xl p-6 shadow-soft">
+        <h2 class="text-xl font-bold">Statistik Singkat</h2>
+        <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-6">
+          <div class="p-4 rounded-lg bg-gradient-to-r from-primary-50 to-white">
+            <div class="text-sm text-slate-500">Total Warga</div>
+            <div class="text-3xl font-extrabold text-primary-600 mt-2"><span class="counter" data-target="420">0</span></div>
+          </div>
+          <div class="p-4 rounded-lg bg-gradient-to-r from-primary-50 to-white">
+            <div class="text-sm text-slate-500">Total Pengumuman</div>
+            <div class="text-3xl font-extrabold text-primary-600 mt-2"><span class="counter" data-target="48">0</span></div>
+          </div>
+          <div class="p-4 rounded-lg bg-gradient-to-r from-primary-50 to-white">
+            <div class="text-sm text-slate-500">Kegiatan Bulan Ini</div>
+            <div class="text-3xl font-extrabold text-primary-600 mt-2"><span class="counter" data-target="7">0</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAPORAN (placeholder) -->
+    <section id="laporan" class="mt-12">
+      <div class="bg-white p-6 rounded-xl shadow-soft">
+        <h2 class="text-xl font-bold">Laporan</h2>
+        <p class="mt-3 text-slate-600">Berisi form pengaduan atau laporan kegiatan (fitur siap dikembangkan).</p>
+      </div>
+    </section>
+
+    <!-- KONTAK & FOOTER -->
+    <footer id="kontak" class="mt-12 text-sm text-slate-700">
+      <div class="bg-white p-6 rounded-xl shadow-soft">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div>
+            <h3 class="font-semibold">Alamat RT</h3>
+            <p class="mt-2 text-slate-600">Jalan Mawar No.5, Kelurahan Contoh, Kota Contoh</p>
+          </div>
+          <div>
+            <h3 class="font-semibold">Kontak Ketua RT</h3>
+            <p class="mt-2 text-slate-600">Bapak Ahmad — 0812-3456-7890</p>
+          </div>
+          <div>
+            <h3 class="font-semibold">Jam Layanan</h3>
+            <p class="mt-2 text-slate-600">Senin–Jumat, 09:00–15:00</p>
+          </div>
+        </div>
+
+        <div class="mt-6 border-t pt-4 text-slate-500">© 2026 Portal Digital RT 05 — Semua hak dilindungi</div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- MODAL (hidden by default) -->
+  <div id="modal" role="dialog" aria-modal="true" aria-hidden="true" class="fixed inset-0 z-50 hidden items-center justify-center">
+    <div id="modalOverlay" class="absolute inset-0 bg-black/40 backdrop-blur-sm"></div>
+    <div id="modalContent" class="relative bg-white rounded-xl max-w-xl w-full p-6 z-10 shadow-lg modal-content transform scale-95 opacity-0">
+      <button id="modalClose" class="absolute right-4 top-4 text-slate-500 hover:text-slate-800"><i class="fa-solid fa-xmark"></i></button>
+      <h3 id="modalTitle" class="text-xl font-bold">Judul</h3>
+      <p id="modalDate" class="text-xs text-slate-400 mt-1">Tanggal</p>
+      <div id="modalBody" class="mt-4 text-slate-700">Isi ...</div>
+      <div class="mt-6 text-right">
+        <button id="modalCloseBtn" class="px-4 py-2 bg-primary-500 text-white rounded-md">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile bottom navigation (visible on small screens) -->
+  <nav id="mobileBottomNav" role="navigation" aria-label="Mobile bottom navigation" class="fixed bottom-4 left-4 right-4 mx-auto max-w-lg bg-white rounded-full shadow-lg px-3 py-2 flex gap-4 z-50 md:hidden">
+    <a href="#home" data-target="home" class="flex flex-col items-center text-slate-500 text-xs">
+      <i class="fa-solid fa-house fa-lg"></i>
+      <span class="sr-only">Beranda</span>
+    </a>
+    <a href="#pengumuman" data-target="pengumuman" class="flex flex-col items-center text-slate-500 text-xs">
+      <i class="fa-solid fa-bullhorn fa-lg"></i>
+      <span class="sr-only">Pengumuman</span>
+    </a>
+    <a href="#jadwal" data-target="jadwal" class="flex flex-col items-center text-slate-500 text-xs">
+      <i class="fa-solid fa-calendar-days fa-lg"></i>
+      <span class="sr-only">Jadwal</span>
+    </a>
+    <a href="#laporan" data-target="laporan" class="flex flex-col items-center text-slate-500 text-xs">
+      <i class="fa-solid fa-file-lines fa-lg"></i>
+      <span class="sr-only">Laporan</span>
+    </a>
+    <a href="#kontak" data-target="kontak" class="flex flex-col items-center text-slate-500 text-xs">
+      <i class="fa-solid fa-phone fa-lg"></i>
+      <span class="sr-only">Kontak</span>
+    </a>
+  </nav>
+
+  <!-- SCRIPTS -->
+  <script>
+    // Mobile nav toggle (with aria)
+    const navToggle = document.getElementById('nav-toggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if(navToggle && mobileMenu){
+      navToggle.addEventListener('click', () => {
+        const opened = !mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden');
+        navToggle.setAttribute('aria-expanded', String(!opened));
+      });
+    }
+
+    // Smooth scroll for any anchor links (already set via CSS, but ensure mobile menu closes)
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        // Close mobile menu if open
+        if (mobileMenu && !mobileMenu.classList.contains('hidden')) mobileMenu.classList.add('hidden');
+      })
+    });
+
+    // Modal logic with enter/exit animation and aria
+    const modal = document.getElementById('modal');
+    const modalContent = document.getElementById('modalContent');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDate = document.getElementById('modalDate');
+    const modalBody = document.getElementById('modalBody');
+    const modalClose = document.getElementById('modalClose');
+    const modalCloseBtn = document.getElementById('modalCloseBtn');
+
+    function openModal(title, date, body){
+      if(!modal || !modalContent) return;
+      modalTitle.textContent = title || '';
+      modalDate.textContent = date || '';
+      modalBody.textContent = body || '';
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      // animate
+      requestAnimationFrame(() => modalContent.classList.add('show'));
+    }
+
+    function closeModal(){
+      if(!modal || !modalContent) return;
+      modalContent.classList.remove('show');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      // wait for animation then hide
+      modalContent.addEventListener('transitionend', function handler(){
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        modalContent.removeEventListener('transitionend', handler);
+      });
+    }
+
+    document.querySelectorAll('.open-modal').forEach(btn => {
+      btn.addEventListener('click', () => {
+        openModal(btn.dataset.title, btn.dataset.date, btn.dataset.body);
+      });
+    });
+
+    if(modalClose) modalClose.addEventListener('click', closeModal);
+    if(modalCloseBtn) modalCloseBtn.addEventListener('click', closeModal);
+    const modalOverlayEl = document.getElementById('modalOverlay');
+    if(modalOverlayEl) modalOverlayEl.addEventListener('click', closeModal);
+
+    // Counters animation
+    function animateCounter(el, target, duration=1200){
+      target = Number(target);
+      let start = 0;
+      const startTime = performance.now();
+      function tick(now){
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const ease = progress < 0.5 ? 2*progress*progress : -1 + (4 - 2*progress)*progress; // soft ease
+        el.textContent = Math.floor(start + (target - start) * ease);
+        if(progress < 1) requestAnimationFrame(tick);
+        else el.textContent = target;
+      }
+      requestAnimationFrame(tick);
+    }
+
+    // Run counters when in viewport (simple approach: on load)
+    window.addEventListener('load', () => {
+      document.querySelectorAll('.counter').forEach(c => {
+        animateCounter(c, c.dataset.target, 1300 + Math.random()*400);
+      });
+    });
+
+    // Optional: close modal with Escape
+    document.addEventListener('keydown', (e) => {
+      if(e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+    });
+
+    // Mobile bottom navigation behaviour
+    const mobileBottomNav = document.getElementById('mobileBottomNav');
+    if(mobileBottomNav){
+      mobileBottomNav.querySelectorAll('a[data-target]').forEach(a => {
+        a.addEventListener('click', (e) => {
+          e.preventDefault();
+          const id = a.getAttribute('data-target');
+          const targetEl = document.getElementById(id);
+          if(targetEl){
+            targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+          // active visual
+          mobileBottomNav.querySelectorAll('a').forEach(x => x.classList.remove('text-primary-600'));
+          a.classList.add('text-primary-600');
+        });
+      });
+    }
+  </script>
+</body>
+</html>
